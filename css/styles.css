@@ -227,6 +227,38 @@ h3 { letter-spacing: .03em; }
 .faq details p { padding: 0 0 1.3rem; color: var(--ink-2); max-width: 40em; }
 .faq details a { color: var(--ink); text-underline-offset: 3px; }
 
+/* ── What we'll do + Where we'll stay ─────────────── */
+.tag { display: inline-block; padding: .4em .65em; border-radius: 6px; font: 700 .66rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; background: var(--ice); color: var(--ink); white-space: nowrap; }
+.tag.free { background: #C8F2D4; }
+.do-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 2rem; align-items: start; }
+.do-col { border-radius: 22px; padding: clamp(16px, 2.2vw, 26px); }
+.do-day { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.do-night { background: var(--ink); color: #fff; }
+.do-col h3 { font-size: clamp(1.9rem, 3vw, 2.3rem); }
+.do-sub { color: var(--ink-2); margin: .3rem 0 1rem; font-size: .95rem; }
+.do-night .do-sub, .do-night .do-item p { color: #A9BACB; }
+.do-feature { position: relative; margin: 0 0 6px; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; color: #fff; }
+.do-feature img, .do-item img, .stay > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.do-feature::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(8, 18, 30, .85)); }
+.do-feature .tag { position: absolute; left: 14px; top: 14px; z-index: 1; }
+.do-feature figcaption { position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 1; }
+.do-feature h4 { margin: 0; font: 400 clamp(1.7rem, 3vw, 2.4rem)/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.do-feature p { margin: .3rem 0 0; font-size: .92rem; opacity: .92; }
+.do-item { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.do-item:last-child { padding-bottom: 0; }
+.do-night .do-item { border-color: rgba(255, 255, 255, .14); }
+.do-item figure { margin: 0; width: 84px; height: 84px; border-radius: 12px; overflow: hidden; }
+.do-item h4 { margin: 0; font: 400 1.25rem/1.1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.do-item h4 .tag { margin-left: .3rem; vertical-align: 2px; }
+.do-item p { margin: .25rem 0 0; font-size: .9rem; color: var(--ink-2); line-height: 1.45; }
+.do-credit { font-size: .75rem; }
+.stay { position: relative; margin-top: 2rem; border-radius: 24px; overflow: hidden; height: clamp(420px, 52vw, 580px); color: #fff; }
+.stay::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 18, 30, .78), rgba(8, 18, 30, .1) 70%); }
+.stay-copy { position: absolute; z-index: 1; left: clamp(20px, 4vw, 48px); right: clamp(20px, 4vw, 48px); bottom: clamp(20px, 4vw, 48px); max-width: 34em; }
+.stay-copy h3 { font-size: clamp(2.2rem, 5vw, 4rem); }
+.stay-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1rem; }
+.stay-facts span { padding: .55em .85em; border-radius: 10px; background: rgba(255, 255, 255, .16); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font: 700 .78rem/1 var(--body); letter-spacing: .06em; text-transform: uppercase; }
+
 /* ── Responsive ───────────────────────────────────── */
 @media (max-width: 860px) {
   /* Phones: only FAQ stays in the header, beside Book now */
@@ -241,6 +273,8 @@ h3 { letter-spacing: .03em; }
   .strip { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
   .strip figure { scroll-snap-align: start; }
   .foot-top { grid-template-columns: 1fr; }
+  .do-split { grid-template-columns: 1fr; }
+  .stay::after { background: linear-gradient(transparent 25%, rgba(8, 18, 30, .85)); }
 }
 @media (max-width: 640px) {
   :root { --lane: 54px; --gutter: 18px; --pad: 76px; --nav-h: 60px; }
