@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/cc-smash.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=20261202">
+  <link rel="stylesheet" href="css/styles.css?v=20261203">
 </head>
 <body class="page">
   <header class="nav scrolled" id="nav">
@@ -34,8 +34,9 @@
       <span class="soji-mark" aria-hidden="true"></span>
     </a>
     <nav class="nav-links" aria-label="Sections">
+      <a href="index.html#from">Getting there</a>
+      <a href="index.html#do">Activities</a>
       <a href="index.html#passes">Passes</a>
-      <a href="index.html#add-ons">Add-ons</a>
       <a href="faq.html" aria-current="page">FAQ</a>
     </nav>
     <a class="btn btn-ink btn-sm" href="https://www.wetravel.com/trips/snowji-2027-soji-3534687816" target="_blank" rel="noopener">Book now</a>
@@ -45,74 +46,124 @@
     <a class="back" href="index.html">← Back</a>
     <h1>FAQ</h1>
 
-    <div class="faq">
-      <details>
-        <summary>Do I need to know how to ski or snowboard?</summary>
-        <p>No. SNOWJI is for first-timers through to pros. If you're new, add the A$99 beginner lesson to your Snow Pass.</p>
-      </details>
-      <details>
-        <summary>What if I'm not into snow sports?</summary>
-        <p>Get the Vibe Pass: six nights' accommodation, the group dinner and two activities in Queenstown, without the ski days.</p>
-      </details>
-      <details>
-        <summary>What's on the mountain with the Snow Pass?</summary>
-        <p>Up to four ski days plus one night skiing session at Coronet Peak, with lift passes, rental gear and mountain transport.</p>
-      </details>
-      <details>
-        <summary>Are flights included?</summary>
-        <p>No. Return flights from Melbourne with Air New Zealand are an optional add-on (A$1,099, with a separate A$99 deposit). It includes a 23 kg checked bag, 7 kg carry-on and return airport coach transfers in Queenstown. You can join this flight even if you don't live in Melbourne, as long as you're at Melbourne Airport for departure. Booking your own flights? If you'd like an airport transfer, <a href="mailto:info@soji.au">contact us</a>.</p>
-      </details>
-      <details>
-        <summary>I'm not flying from Melbourne. What do I do?</summary>
-        <p>Pick your pass, then book your own way to Queenstown and get to Pinewood by 3PM on 4 July. Or join the SNOWJI flight from Melbourne: you just need to be at Melbourne Airport for departure.</p>
-      </details>
-      <details>
-        <summary>How do I get from Queenstown Airport to Pinewood?</summary>
-        <p>Airport transfers come with the Melbourne flight add-on. Travelling another way and want a transfer? <a href="mailto:info@soji.au">Contact us</a>.</p>
-      </details>
-      <details>
-        <summary>When should I arrive and leave?</summary>
-        <p>Check-in at Pinewood is from 3PM on 4 July and check-out is 10AM on 10 July. Book travel that gets you there by 3PM on the first day and leaves after check-out on the last.</p>
-      </details>
-      <details>
-        <summary>Can I pay in my own currency?</summary>
-        <p>Yes. WeTravel lets you pay in your home currency.</p>
-      </details>
-      <details>
-        <summary>What does the rental gear include?</summary>
-        <p>Skiing: skis, ski boots, poles and a helmet. Snowboarding: a snowboard with bindings, snowboard boots and a helmet. Snow jackets, pants, gloves and goggles aren't included.</p>
-      </details>
-      <details>
-        <summary>How does the payment plan work?</summary>
-        <p>Pay the A$99 deposit to lock in your spot. Instalments start in January 2027, or you can pay in full at any time. Pay by BECS direct debit to avoid extra transaction fees. Booking fees apply.</p>
-      </details>
-      <details>
-        <summary>Can I get a refund?</summary>
-        <p>All payments are non-refundable, including if there's no snow or the lifts aren't running. Once you've chosen a package, it can't be changed. We strongly recommend travel insurance.</p>
-      </details>
-      <details>
-        <summary>I'm a uni student. Is there a discount?</summary>
-        <p>Let us know you're an Australian or New Zealand university student at checkout. If a discount is available, we'll email you the details.</p>
-      </details>
-      <details>
-        <summary>Can I room with my friends?</summary>
-        <p>You can list up to three preferred roommates at checkout. We'll do our best, but requests can't be guaranteed.</p>
-      </details>
-      <details>
-        <summary>Do I need a passport?</summary>
-        <p>Yes, a valid passport. If you're booking our flights, make sure the name you give us matches your passport.</p>
-      </details>
-      <details>
-        <summary>Who can come?</summary>
-        <p>SNOWJI is 18+. Wheelchair-accessible options are available, so get in touch.</p>
-      </details>
-      <details>
-        <summary>Still got questions?</summary>
-        <p>Email <a href="mailto:info@soji.au">info@soji.au</a> or DM <a href="https://instagram.com/soji.au" target="_blank" rel="noopener">@soji.au</a> on Instagram.</p>
-      </details>
+    <div class="fq-glance" aria-label="Key details">
+      <div><span>Dates</span><b>4–10 July 2027</b></div>
+      <div><span>Check-in</span><b>3PM, 4 July</b></div>
+      <div><span>Check-out</span><b>10AM, 10 July</b></div>
+      <div><span>Deposit</span><b>A$99</b></div>
+      <div><span>Age</span><b>18+</b></div>
     </div>
 
-    <a class="btn btn-ink btn-lg" href="https://www.wetravel.com/trips/snowji-2027-soji-3534687816" target="_blank" rel="noopener">Book SNOWJI 2027</a>
+    <div class="fq-tools">
+      <label class="fq-search">
+        <span class="sr-only">Search the FAQ</span>
+        <input id="fq-q" type="search" placeholder="Search, e.g. flights, refund, gear" autocomplete="off">
+      </label>
+      <nav class="fq-chips" aria-label="FAQ sections"><a href="#basics" style="--c:var(--sky)">The basics</a><a href="#passes" style="--c:var(--flare)">Passes and gear</a><a href="#getting-there" style="--c:var(--ice)">Getting there</a><a href="#payments" style="--c:var(--ink)">Payments</a><a href="#contact" style="--c:var(--ink-3)">Contact</a></nav>
+    </div>
+
+    <div class="fq">
+      <section class="fq-group" id="basics" style="--c:var(--sky)" aria-labelledby="basics-h">
+        <div class="fq-head"><h2 id="basics-h">The basics</h2><button class="fq-toggle" type="button">Open all</button></div>
+        <div class="fq-list">
+          <details class="fq-item">
+            <summary><i>1</i><span>Who can come?</span></summary>
+            <div class="fq-answer"><p>SNOWJI is 18+. Wheelchair-accessible options are available, so <a href="mailto:info@soji.au">get in touch</a>.</p></div>
+          </details>
+          <details class="fq-item">
+            <summary><i>2</i><span>Do I need to know how to ski or snowboard?</span></summary>
+            <div class="fq-answer"><p>No. SNOWJI is for first-timers through to pros. If you're new, add the A$99 beginner lesson to your Snow Pass.</p></div>
+          </details>
+          <details class="fq-item">
+            <summary><i>3</i><span>Where are we staying?</span></summary>
+            <div class="fq-answer"><p><strong>Pinewood Queenstown</strong>, for 7 days and 6 nights. It has multiple lodges and is a 10 minute walk to town.</p></div>
+          </details>
+          <details class="fq-item">
+            <summary><i>4</i><span>What activities are there?</span></summary>
+            <div class="fq-answer"><p>Pick 2 from the Kawarau zipline, bungy or swing, a KJet boat ride and the Skyline Gondola. The buffet dinner is included and stargazing is free.</p></div>
+          </details>
+          <details class="fq-item">
+            <summary><i>5</i><span>Can I room with my friends?</span></summary>
+            <div class="fq-answer"><p>You can list up to three preferred roommates at checkout. We'll do our best, but requests can't be guaranteed.</p></div>
+          </details>
+        </div>
+      </section>
+      <section class="fq-group" id="passes" style="--c:var(--flare)" aria-labelledby="passes-h">
+        <div class="fq-head"><h2 id="passes-h">Passes and gear</h2><button class="fq-toggle" type="button">Open all</button></div>
+        <div class="fq-list">
+          <details class="fq-item">
+            <summary><i>6</i><span>What if I'm not into snow sports?</span></summary>
+            <div class="fq-answer"><p>Get the <strong>Vibe Pass</strong>: six nights' accommodation, the group dinner and two activities in Queenstown, without the ski days.</p></div>
+          </details>
+          <details class="fq-item">
+            <summary><i>7</i><span>What's on the mountain with the Snow Pass?</span></summary>
+            <div class="fq-answer"><p>Up to four ski days plus one night skiing session at Coronet Peak, with lift passes, rental gear and mountain transport.</p></div>
+          </details>
+          <details class="fq-item">
+            <summary><i>8</i><span>What does the rental gear include?</span></summary>
+            <div class="fq-answer"><p><strong>Skiing:</strong> skis, ski boots, poles and a helmet.</p><p><strong>Snowboarding:</strong> a snowboard with bindings, snowboard boots and a helmet.</p><p>Snow jackets, pants, gloves and goggles aren't included.</p></div>
+          </details>
+        </div>
+      </section>
+      <section class="fq-group" id="getting-there" style="--c:var(--ice)" aria-labelledby="getting-there-h">
+        <div class="fq-head"><h2 id="getting-there-h">Getting there</h2><button class="fq-toggle" type="button">Open all</button></div>
+        <div class="fq-list">
+          <details class="fq-item">
+            <summary><i>9</i><span>Are flights included?</span></summary>
+            <div class="fq-answer"><p>No. Return flights from Melbourne with Air New Zealand are an optional add-on (A$1,099, with a separate A$99 deposit). It includes a 23 kg checked bag, 7 kg carry-on and return airport coach transfers in Queenstown.</p><p>You can join this flight even if you don't live in Melbourne, as long as you're at Melbourne Airport for departure.</p></div>
+          </details>
+          <details class="fq-item">
+            <summary><i>10</i><span>I'm not flying from Melbourne. What do I do?</span></summary>
+            <div class="fq-answer"><p>Pick your pass, then book your own way to Queenstown and get to Pinewood by <strong>3PM on 4 July</strong>. Or join the SNOWJI flight from Melbourne: you just need to be at Melbourne Airport for departure.</p></div>
+          </details>
+          <details class="fq-item">
+            <summary><i>11</i><span>How do I get from Queenstown Airport to Pinewood?</span></summary>
+            <div class="fq-answer"><p>Airport transfers come with the Melbourne flight add-on. Travelling another way and want a transfer? <a href="mailto:info@soji.au">Contact us</a>.</p></div>
+          </details>
+          <details class="fq-item">
+            <summary><i>12</i><span>When should I arrive and leave?</span></summary>
+            <div class="fq-answer"><p>Check-in at Pinewood is from <strong>3PM on 4 July</strong> and check-out is <strong>10AM on 10 July</strong>. Book travel that gets you there by 3PM on the first day and leaves after check-out on the last.</p></div>
+          </details>
+          <details class="fq-item">
+            <summary><i>13</i><span>Do I need a passport?</span></summary>
+            <div class="fq-answer"><p>Yes, a valid passport. If you're booking our flights, make sure the name you give us matches your passport.</p></div>
+          </details>
+        </div>
+      </section>
+      <section class="fq-group" id="payments" style="--c:var(--ink)" aria-labelledby="payments-h">
+        <div class="fq-head"><h2 id="payments-h">Payments</h2><button class="fq-toggle" type="button">Open all</button></div>
+        <div class="fq-list">
+          <details class="fq-item">
+            <summary><i>14</i><span>How does the payment plan work?</span></summary>
+            <div class="fq-answer"><p>Pay the <strong>A$99 deposit</strong> to lock in your spot. Instalments start in January 2027, or you can pay in full at any time.</p><p>Pay by BECS direct debit to avoid extra transaction fees. Booking fees apply.</p></div>
+          </details>
+          <details class="fq-item">
+            <summary><i>15</i><span>Can I pay in my own currency?</span></summary>
+            <div class="fq-answer"><p>Yes. WeTravel lets you pay in your home currency.</p></div>
+          </details>
+          <details class="fq-item">
+            <summary><i>16</i><span>Can I get a refund?</span></summary>
+            <div class="fq-answer"><p>All payments are non-refundable, including if there's no snow or the lifts aren't running. Once you've chosen a package, it can't be changed.</p><p><strong>We strongly recommend travel insurance.</strong></p></div>
+          </details>
+          <details class="fq-item">
+            <summary><i>17</i><span>I'm a uni student. Is there a discount?</span></summary>
+            <div class="fq-answer"><p>Let us know you're an Australian or New Zealand university student at checkout. If a discount is available, we'll email you the details.</p></div>
+          </details>
+        </div>
+      </section>
+      <p class="fq-empty" hidden>No matches. Try another word, or ask us below.</p>
+    </div>
+
+    <section class="fq-contact" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Still got questions?</h2>
+      <p>We're happy to help.</p>
+      <div class="fq-contact-row">
+        <a class="btn btn-light" href="mailto:info@soji.au">Email info@soji.au</a>
+        <a class="btn btn-ghost" href="https://instagram.com/soji.au" target="_blank" rel="noopener">DM @soji.au</a>
+      </div>
+    </section>
+
+    <a class="btn btn-ink btn-lg fq-book" href="https://www.wetravel.com/trips/snowji-2027-soji-3534687816" target="_blank" rel="noopener">Book SNOWJI 2027</a>
   </main>
 
   <footer class="foot">
@@ -157,6 +208,7 @@
       <span>© 2026 SOJI</span>
     </div>
   </footer>
+  <script src="js/faq.js?v=20261203" defer></script>
   <script src="js/book.js" defer></script>
   <script src="https://cdn.wetravel.com/widgets/embed_checkout.js" defer></script>
 </body>
