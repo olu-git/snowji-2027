@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/cc-smash.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=20261201">
+  <link rel="stylesheet" href="css/styles.css?v=20261202">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="home">
@@ -35,6 +35,7 @@
       <span class="soji-mark" aria-hidden="true"></span>
     </a>
     <nav class="nav-links" aria-label="Sections">
+      <a href="#from">Getting there</a>
       <a href="#do">Activities</a>
       <a href="#passes">Passes</a>
       <a href="#add-ons">Add-ons</a>
@@ -81,17 +82,32 @@
         <p class="lede">Our annual snow trip goes international. Mountain days, group activities and the crew.</p>
         <dl class="facts">
           <div><dt>Dates</dt><dd>4–10 July 2027</dd></div>
-          <div><dt>Stay</dt><dd>6 nights</dd></div>
+          <div><dt>Stay</dt><dd>7 days / 6 nights</dd></div>
           <div><dt>Where</dt><dd>Queenstown, NZ</dd></div>
-          <div><dt>Flights from</dt><dd>Melbourne</dd></div>
+          <div><dt>Check-in</dt><dd>3PM, 4 July</dd></div>
         </dl>
       </div>
     </section>
 
-    <section class="run" id="do" data-side="right" aria-labelledby="do-title">
+    <section class="run" id="from" data-side="right" aria-labelledby="from-title">
       <span class="lane"><span class="gate" aria-hidden="true"></span></span>
       <div class="run-body">
-        <p class="gate-label"><b>2</b> What we'll do</p>
+        <p class="gate-label"><b>2</b> Getting there</p>
+        <h2 id="from-title">Where are you coming from?</h2>
+        <div class="from-pick" role="tablist" aria-label="Where are you coming from?"><button type="button" role="tab" id="tab-vic" aria-controls="from-vic" aria-selected="true">Victoria</button><button type="button" role="tab" id="tab-aus" aria-controls="from-aus" aria-selected="false" tabindex="-1">Rest of Australia</button><button type="button" role="tab" id="tab-intl" aria-controls="from-intl" aria-selected="false" tabindex="-1">International</button></div>
+        <div class="from-panels">
+          <div class="from-panel" id="from-vic" role="tabpanel" aria-labelledby="tab-vic"><ol class="flow"><li><span class="flow-n">1</span><span>Pick your pass</span></li><li><span class="flow-n">2</span><span>Add the optional flight + transfers</span></li><li><span class="flow-n">3</span><span>We'll meet you at Melbourne Airport</span></li></ol><p class="note">Booking your own flight? Get to Pinewood by 3PM on 4 July.</p></div>
+          <div class="from-panel" id="from-aus" role="tabpanel" aria-labelledby="tab-aus"><ol class="flow"><li><span class="flow-n">1</span><span>Pick your pass</span></li><li><span class="flow-n">2</span><span>Book your flight to Queenstown, or join the SNOWJI flight from Melbourne</span></li><li><span class="flow-n">3</span><span>Get to Pinewood by 3PM on 4 July</span></li></ol><p class="note">On the SNOWJI flight? We'll meet you at Melbourne Airport. Need an airport transfer in Queenstown? <a href="mailto:info@soji.au">Contact us</a>.</p></div>
+          <div class="from-panel" id="from-intl" role="tabpanel" aria-labelledby="tab-intl"><ol class="flow"><li><span class="flow-n">1</span><span>Pick your pass</span></li><li><span class="flow-n">2</span><span>Book your way to Queenstown</span></li><li><span class="flow-n">3</span><span>Get to Pinewood by 3PM on 4 July</span></li></ol><p class="note">Pay in your home currency. Need an airport transfer? <a href="mailto:info@soji.au">Contact us</a>.</p></div>
+        </div>
+        <p class="from-times"><span>Check-in 3PM, 4 July</span><span>Check-out 10AM, 10 July</span></p>
+      </div>
+    </section>
+
+    <section class="run" id="do" data-side="left" aria-labelledby="do-title">
+      <span class="lane"><span class="gate" aria-hidden="true"></span></span>
+      <div class="run-body">
+        <p class="gate-label"><b>3</b> What we'll do</p>
         <h2 id="do-title">What we'll do.</h2>
         <p class="lede">Pick 2 activities. Dinner's included, and the stars are free.</p>
         <div class="do-split">
@@ -116,10 +132,10 @@
       </div>
     </section>
 
-    <section class="run" id="stay" data-side="left" aria-labelledby="stay-title">
+    <section class="run" id="stay" data-side="right" aria-labelledby="stay-title">
       <span class="lane"><span class="gate" aria-hidden="true"></span></span>
       <div class="run-body">
-        <p class="gate-label"><b>3</b> Where we'll stay</p>
+        <p class="gate-label"><b>4</b> Where we'll stay</p>
         <h2 id="stay-title">Where we'll stay.</h2>
         <div class="stay">
           <img src="assets/img/stay-town.webp" width="1400" height="875" loading="lazy" decoding="async" alt="Queenstown and the Remarkables in winter">
@@ -131,10 +147,10 @@
       </div>
     </section>
 
-    <section class="run" id="passes" data-side="right" aria-labelledby="passes-title">
+    <section class="run" id="passes" data-side="left" aria-labelledby="passes-title">
       <span class="lane"><span class="gate" aria-hidden="true"></span></span>
       <div class="run-body">
-        <p class="gate-label"><b>4</b> Passes</p>
+        <p class="gate-label"><b>5</b> Passes</p>
         <h2 id="passes-title">Pick your pass.</h2>
         <div class="passes">
           <article class="pass">
@@ -164,25 +180,25 @@
       </div>
     </section>
 
-    <section class="run" id="add-ons" data-side="left" aria-labelledby="addons-title">
+    <section class="run" id="add-ons" data-side="right" aria-labelledby="addons-title">
       <span class="lane"><span class="gate" aria-hidden="true"></span></span>
       <div class="run-body">
-        <p class="gate-label"><b>5</b> Add-ons</p>
+        <p class="gate-label"><b>6</b> Add-ons</p>
         <h2 id="addons-title">Add-ons.</h2>
         <ul class="addons">
-          <li><span class="ad-name">Return flights + airport transfers</span><span class="ad-for">Melbourne ⇄ Queenstown</span><span class="ad-price">A$1,099</span></li>
+          <li><span class="ad-name">Flights from Melbourne + transfers</span><span class="ad-for">Return to Queenstown</span><span class="ad-price">A$1,099</span></li>
           <li><span class="ad-name">Beginner lesson</span><span class="ad-for">Snow Pass</span><span class="ad-price">A$99</span></li>
           <li><span class="ad-name">Extra snow day</span><span class="ad-for">Snow Pass</span><span class="ad-price">A$199</span></li>
           <li><span class="ad-name">Extra night session</span><span class="ad-for">Snow Pass</span><span class="ad-price">A$149</span></li>
         </ul>
-        <p class="note">Add them at checkout. Airport transfers only come with the flight add-on.</p>
+        <p class="note">Add them at checkout. Flying from somewhere else and need an airport transfer? <a href="mailto:info@soji.au">Contact us</a>.</p>
       </div>
     </section>
 
-    <section class="run" id="booking" data-side="right" aria-labelledby="booking-title">
+    <section class="run" id="booking" data-side="left" aria-labelledby="booking-title">
       <span class="lane"><span class="gate" aria-hidden="true"></span></span>
       <div class="run-body">
-        <p class="gate-label"><b>6</b> Booking</p>
+        <p class="gate-label"><b>7</b> Booking</p>
         <h2 id="booking-title">Lock in with A$99.</h2>
         <ol class="steps">
           <li>Pick your pass</li>
@@ -196,7 +212,7 @@
       </div>
     </section>
 
-    <section class="run" id="photos" data-side="left" aria-label="Photos from SNOWJI 2025">
+    <section class="run" id="photos" data-side="right" aria-label="Photos from SNOWJI 2025">
       <span class="lane"></span>
       <div class="run-body">
         <div class="strip" tabindex="0">
@@ -211,7 +227,7 @@
       </div>
     </section>
 
-    <section class="run finish" id="book" data-side="right" aria-labelledby="finish-title">
+    <section class="run finish" id="book" data-side="left" aria-labelledby="finish-title">
       <span class="lane"></span>
       <div class="finish-body">
         <h2 id="finish-title">See you in Queenstown.</h2>
@@ -266,7 +282,7 @@
   </footer>
 
   <canvas class="powder" aria-hidden="true"></canvas>
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=20261202" defer></script>
   <script src="js/book.js" defer></script>
   <script src="https://cdn.wetravel.com/widgets/embed_checkout.js" defer></script>
 </body>

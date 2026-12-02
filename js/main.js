@@ -364,3 +364,29 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleBuild);
   reduceMQ.addEventListener?.('change', scheduleBuild);
 })();
+
+/* ── Where are you coming from? tabs ── */
+(() => {
+  const list = document.querySelector('.from-pick');
+  if (!list) return;
+  const tabs = [...list.querySelectorAll('[role="tab"]')];
+  const show = (tab, focus) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t));
+    t.addEventListener('keydown', (e) => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      show(tabs[(i + step + tabs.length) % tabs.length], true);
+    });
+  });
+  show(tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0]);
+})();
