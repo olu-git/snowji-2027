@@ -358,7 +358,10 @@ h3 { letter-spacing: .03em; }
   .ad-price { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
   .finish-line { width: 100%; }
   .foot-cols { grid-template-columns: 1fr 1fr; }
-  .tickets { margin: 24px calc(-1 * var(--lane)) 0 calc(-1 * var(--gutter)); }
+  /* Booking widget goes edge to edge: pull out over the lane on one side and the gutter on the other.
+     Which side the lane is on depends on the section, so match it (getting this backwards made the page scroll sideways). */
+  .run[data-side="left"] .tickets { margin: 24px calc(-1 * var(--gutter)) 0 calc(-1 * var(--lane)); }
+  .run[data-side="right"] .tickets { margin: 24px calc(-1 * var(--lane)) 0 calc(-1 * var(--gutter)); }
   .tickets iframe { border-radius: 0; box-shadow: none; }
 }
 
