@@ -15,7 +15,11 @@
   const mountain = document.querySelector('.mountain');
   if (!mountain) return;
   const svg = mountain.querySelector('.trail');
-  const [groove, trackA, trackB] = svg.querySelectorAll('path');
+  const shadow = svg.querySelector('.trail-shadow');
+  const groove = svg.querySelector('.trail-groove');
+  const [trackA, trackB] = svg.querySelectorAll('.trail-track');
+  const polesG = svg.querySelector('.trail-poles');
+  const SVGNS = 'http://www.w3.org/2000/svg';
   const rider = mountain.querySelector('.rider');
   const riderImg = rider.querySelector('img');
   const hero = mountain.querySelector('.hero');
@@ -36,6 +40,9 @@
   let cur = 0, target = 0, dir = NATIVE, flipVis = 1, rot = 0;
   let ready = false, running = false, arrived = false, last = 0;
   let particles = [];
+  let poles = [];
+  // Phones resize the viewport when the address bar slides in and out. Ignore that, or the skier jumps.
+  let vw = innerWidth, vh = innerHeight;
   let dpr = 1;
 
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -86,11 +93,13 @@
     };
 
     let prev = S, first = true, firstLaneW = 0, heroEnd = 0;
+    poles = [];
     runs.forEach((run, i) => {
       const laneEl = run.querySelector(':scope > .lane');
       if (!laneEl) return;
       const r = rel(laneEl);
-      const edge = riderW * laneScaleFor(r.w) * 0.72;
+      // keep the whole (scaled) skier on screen, not just their skis
+      const edge = riderW * laneScaleFor(r.w) * 0.62 + (W < 641 ? 6 : 14);
       const x = clamp(r.x + r.w / 2, edge, W - edge);
       const top = Math.max(r.y, prev.y + (first ? 160 : 60));
       const bottom = Math.max(r.y + r.h, top + 120);
@@ -105,13 +114,22 @@
       } else {
         cubic(prev, { x: prev.x, y: prev.y + g * 0.56 }, { x, y: top - g * 0.56 }, { x, y: top });
       }
+      // carve proper S-turns down the lane; on phones swing out over the gutter a little
       const h = bottom - top;
-      const waves = Math.max(2, Math.round(h / 430));
-      const amp = Math.min(r.w * 0.16, 34) * (i % 2 ? -1 : 1);
+      const waves = Math.max(2, Math.round(h / (W < 641 ? 300 : 380)));
+      const amp = (W < 641 ? Math.max(14, r.w * 0.34) : Math.min(r.w * 0.3, 62)) * (i % 2 ? -1 : 1);
       const n = Math.ceil(h / 3);
+      let pdx = 0;
       for (let k = 1; k <= n; k++) {
         const t = k / n;
-        xs.push(clamp(x + amp * Math.sin(Math.PI * waves * t) * Math.sin(Math.PI * t), edge, W - edge));
+        const nx = clamp(x + amp * Math.sin(Math.PI * waves * t) * Math.sin(Math.PI * t), edge, W - edge);
+        const dx = nx - xs[xs.length - 1];
+        // pole plant on the inside of each turn, just as the skis change direction
+        if (k > 2 && Math.sign(dx) !== Math.sign(pdx) && Math.abs(nx - x) > Math.abs(amp) * 0.35) {
+          poles.push({ i: xs.length, side: -Math.sign(pdx) });
+        }
+        if (dx) pdx = dx;
+        xs.push(nx);
         ys.push(top + h * t);
       }
       prev = { x, y: bottom };
@@ -150,10 +168,23 @@
       dA += c + (X[i] - ty * off).toFixed(1) + ' ' + (Y[i] + tx * off).toFixed(1);
       dB += c + (X[i] + ty * off).toFixed(1) + ' ' + (Y[i] - tx * off).toFixed(1);
     }
+    shadow.setAttribute('d', dC);
     groove.setAttribute('d', dC);
     trackA.setAttribute('d', dA);
     trackB.setAttribute('d', dB);
-    for (const p of [groove, trackA, trackB]) {
+
+    polesG.textContent = '';
+    const pr = W < 641 ? 1.6 : 2.2, pg = W < 641 ? 9 : 15;
+    for (const pl of poles) {
+      const c = document.createElementNS(SVGNS, 'circle');
+      c.setAttribute('cx', (X[pl.i] + pl.side * pg).toFixed(1));
+      c.setAttribute('cy', (Y[pl.i] + 4).toFixed(1));
+      c.setAttribute('r', pr);
+      polesG.appendChild(c);
+      pl.el = c; pl.len = L[pl.i]; pl.on = false;
+    }
+
+    for (const p of [shadow, groove, trackA, trackB]) {
       p.setAttribute('pathLength', total.toFixed(1));
       p.style.strokeDasharray = `${total.toFixed(1)} ${(total + 20).toFixed(1)}`;
     }
@@ -193,7 +224,6 @@
 
   // Scroll position -> point on the trail. At the very top the skier sits exactly where the photo has them.
   function targetLen() {
-    const vh = innerHeight;
     const s = scrollY;
     const startVy = S.y + mainTop;
     let anchor = startVy + (vh * 0.55 - startVy) * easeOut(clamp(s / (vh * 0.9), 0, 1));
@@ -229,9 +259,15 @@
     riderImg.style.transform = `rotate(${rot.toFixed(4)}rad) scaleX(${sx.toFixed(3)})`;
 
     const dash = (total - cur).toFixed(1);
+    shadow.style.strokeDashoffset = dash;
     groove.style.strokeDashoffset = dash;
     trackA.style.strokeDashoffset = dash;
     trackB.style.strokeDashoffset = dash;
+
+    for (const pl of poles) {
+      const on = cur >= pl.len;
+      if (on !== pl.on) { pl.on = on; pl.el.classList.toggle('on', on); }
+    }
 
     for (const gt of gates) {
       const passed = p.y >= gt.y;
@@ -285,7 +321,7 @@
   function sizeCanvas() {
     dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = Math.round(innerWidth * dpr);
-    canvas.height = Math.round(innerHeight * dpr);
+    canvas.height = Math.round(Math.max(innerHeight, vh) * dpr);
   }
 
   function drawPowder(dt) {
@@ -325,10 +361,13 @@
     requestAnimationFrame(frame);
   }
 
-  let rebuildRaf = 0;
+  let rebuildRaf = 0, rebuildTimer = 0;
   function scheduleBuild() {
-    cancelAnimationFrame(rebuildRaf);
-    rebuildRaf = requestAnimationFrame(() => { build(); kick(); });
+    clearTimeout(rebuildTimer);
+    rebuildTimer = setTimeout(() => {
+      cancelAnimationFrame(rebuildRaf);
+      rebuildRaf = requestAnimationFrame(() => { build(); kick(); });
+    }, 120);
   }
 
   /* ── Nav ─────────────────────────────────────────── */
@@ -359,8 +398,22 @@
   sizeCanvas();
   chrome();
   addEventListener('scroll', () => { chrome(); kick(); }, { passive: true });
-  addEventListener('resize', () => { sizeCanvas(); chrome(); scheduleBuild(); });
-  if ('ResizeObserver' in window) new ResizeObserver(scheduleBuild).observe(mountain);
+  addEventListener('resize', () => {
+    const w = innerWidth, h = innerHeight;
+    // address bar showing/hiding on phones: same width, small height change. Leave the trail alone.
+    if (w === vw && Math.abs(h - vh) < 160) return;
+    vw = w; vh = h;
+    sizeCanvas(); chrome(); scheduleBuild();
+  });
+  if ('ResizeObserver' in window) {
+    let mw = 0, mh = 0;
+    new ResizeObserver(([e]) => {
+      const { width, height } = e.contentRect;
+      if (Math.abs(width - mw) < 1 && Math.abs(height - mh) < 2) return;
+      mw = width; mh = height;
+      scheduleBuild();
+    }).observe(mountain);
+  }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleBuild);
   reduceMQ.addEventListener?.('change', scheduleBuild);
 })();

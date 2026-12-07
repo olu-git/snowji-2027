@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/cc-smash.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=20261203">
+  <link rel="stylesheet" href="css/styles.css?v=20261207">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="home">
@@ -47,9 +47,11 @@
   <main class="mountain" id="top">
     <!-- trail + rider are drawn by js/main.js -->
     <svg class="trail" aria-hidden="true" focusable="false">
+      <path class="trail-shadow" d=""/>
       <path class="trail-groove" d=""/>
       <path class="trail-track" d=""/>
       <path class="trail-track" d=""/>
+      <g class="trail-poles"></g>
     </svg>
     <div class="rider" aria-hidden="true"><img src="assets/img/skier.webp" width="592" height="720" alt=""></div>
 
@@ -64,12 +66,6 @@
         <div class="hero-cta">
           <a class="btn btn-light" href="https://www.wetravel.com/trips/snowji-2027-soji-3534687816" target="_blank" rel="noopener">Book your spot</a>
           <span class="hero-price">A$99 deposit</span>
-        </div>
-      </div>
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-          <span>Queenstown, NZ</span><span>4–10 July 2027</span><span>Vibe Pass A$999</span><span>Snow Pass A$1,499</span><span>A$99 deposit</span><span>Bringing Black culture to the slopes</span>
-          <span>Queenstown, NZ</span><span>4–10 July 2027</span><span>Vibe Pass A$999</span><span>Snow Pass A$1,499</span><span>A$99 deposit</span><span>Bringing Black culture to the slopes</span>
         </div>
       </div>
     </section>
@@ -282,7 +278,7 @@
   </footer>
 
   <canvas class="powder" aria-hidden="true"></canvas>
-  <script src="js/main.js?v=20261203" defer></script>
+  <script src="js/main.js?v=20261207" defer></script>
   <script src="js/book.js" defer></script>
   <script src="https://cdn.wetravel.com/widgets/embed_checkout.js" defer></script>
 </body>
