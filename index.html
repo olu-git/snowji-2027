@@ -26,10 +26,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/cc-smash.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=20261207">
+  <link rel="stylesheet" href="css/styles.css?v=20261208">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="home">
+  <a class="skip" href="#trip">Skip to content</a>
   <header class="nav on-photo" id="nav">
     <a class="brand" href="#top" aria-label="SOJI · SNOWJI 2027, back to top">
       <span class="soji-mark" aria-hidden="true"></span>
@@ -111,8 +112,8 @@
             <h3>By day</h3>
             <p class="do-sub">On the mountain, the river and the gorge.</p>
             <figure class="do-feature"><img src="assets/img/do-gondola.webp" width="1200" height="901" loading="lazy" decoding="async" alt="Skyline gondola cabins above Queenstown and Lake Wakatipu"><span class="tag">Pick 2</span><figcaption><h4>Skyline Gondola</h4><p>Ride up Bob's Peak for the view over town.</p></figcaption></figure>
-            <div class="do-item"><figure><img src="assets/img/do-kawarau.webp" width="600" height="450" loading="lazy" decoding="async" alt="Kawarau Bridge over the gorge"></figure><div><h4>Kawarau <span class="tag">Pick 2</span></h4><p>Zipline, bungy or swing over the gorge.</p></div></div>
-            <div class="do-item"><figure><img src="assets/img/do-kjet.webp" width="600" height="450" loading="lazy" decoding="async" alt="A KJet boat at the Queenstown wharf"></figure><div><h4>KJet <span class="tag">Pick 2</span></h4><p>Jet boat ride on the river.</p></div></div>
+            <div class="do-item"><figure><img src="assets/img/do-kawarau.webp" width="600" height="450" loading="lazy" decoding="async" alt="Kawarau Bridge over the gorge"></figure><div><div class="do-name"><h4>Kawarau</h4><span class="tag">Pick 2</span></div><p>Zipline, bungy or swing over the gorge.</p></div></div>
+            <div class="do-item"><figure><img src="assets/img/do-kjet.webp" width="600" height="450" loading="lazy" decoding="async" alt="A KJet boat at the Queenstown wharf"></figure><div><div class="do-name"><h4>KJet</h4><span class="tag">Pick 2</span></div><p>Jet boat ride on the river.</p></div></div>
             <div class="do-item"><figure><img src="assets/img/g-duo.webp" width="900" height="1350" loading="lazy" decoding="async" alt="Two friends in ski suits on the slope"></figure><div><h4>Ski days</h4><p>Up to 4 days on the snow with the Snow Pass.</p></div></div>
           </div>
           <div class="do-col do-night">
@@ -120,7 +121,7 @@
             <p class="do-sub">Good food, the crew and the night sky.</p>
             <figure class="do-feature"><img src="assets/img/do-dinner-cheers.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Friends raising glasses at dinner with mountain views"><span class="tag">Included</span><figcaption><h4>Buffet dinner</h4><p>Stratosfare, up top with the views.</p></figcaption></figure>
             <div class="do-item"><figure><img src="assets/img/do-games.webp" width="900" height="600" loading="lazy" decoding="async" alt="The SNOWJI 2025 crew gathered round a table at the lodge"></figure><div><h4>Games nights</h4><p>The whole crew, back at the lodge.</p></div></div>
-            <div class="do-item"><figure><img src="assets/img/do-stars.webp" width="600" height="392" loading="lazy" decoding="async" alt="The Milky Way over the mountains"></figure><div><h4>Stargazing <span class="tag free">Free</span></h4><p>Southern skies, far from city lights.</p></div></div>
+            <div class="do-item"><figure><img src="assets/img/do-stars.webp" width="600" height="392" loading="lazy" decoding="async" alt="The Milky Way over the mountains"></figure><div><div class="do-name"><h4>Stargazing</h4><span class="tag free">Free</span></div><p>Southern skies, far from city lights.</p></div></div>
             <div class="do-item"><figure><img src="assets/img/g-night.webp" width="900" height="1352" loading="lazy" decoding="async" alt="Skiers on the slope during a night session"></figure><div><h4>Night ski</h4><p>Up to 1 night session with the Snow Pass.</p></div></div>
           </div>
         </div>
@@ -158,7 +159,7 @@
               <li>Group dinner</li>
               <li>2 activities + transport</li>
             </ul>
-            <a class="btn btn-ink" href="https://www.wetravel.com/trips/snowji-2027-soji-3534687816" target="_blank" rel="noopener">Book Vibe Pass</a>
+            <a class="btn btn-quiet" href="https://www.wetravel.com/trips/snowji-2027-soji-3534687816" target="_blank" rel="noopener">Book Vibe Pass</a>
           </article>
           <article class="pass pass-snow">
             <h3>Snow Pass</h3>
@@ -277,8 +278,13 @@
     </div>
   </footer>
 
+  <div class="mbar" id="mbar">
+    <p class="mbar-price"><span>From</span> A$99 deposit</p>
+    <a class="btn btn-ink btn-sm" href="https://www.wetravel.com/trips/snowji-2027-soji-3534687816" target="_blank" rel="noopener">Book now</a>
+  </div>
+
   <canvas class="powder" aria-hidden="true"></canvas>
-  <script src="js/main.js?v=20261207" defer></script>
+  <script src="js/main.js?v=20261208" defer></script>
   <script src="js/book.js" defer></script>
   <script src="https://cdn.wetravel.com/widgets/embed_checkout.js" defer></script>
 </body>

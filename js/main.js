@@ -443,3 +443,48 @@
   });
   show(tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0]);
 })();
+
+/* ── Phones: booking bar + section chips that follow where you are ── */
+(() => {
+  const bar = document.getElementById('mbar');
+  const hero = document.querySelector('.hero');
+  const links = document.querySelector('.home .nav-links');
+  if (!bar || !hero) return;
+
+  // Booking bar: slides up once you're past the hero, hides again at the finish line and footer
+  let endInView = false;
+  const update = () => bar.classList.toggle('show', !endInView && scrollY > hero.offsetHeight * 0.8);
+  if ('IntersectionObserver' in window) {
+    const seen = new Set();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+      endInView = seen.size > 0;
+      update();
+    });
+    document.querySelectorAll('#book, .foot').forEach((el) => io.observe(el));
+  }
+  addEventListener('scroll', update, { passive: true });
+  update();
+
+  // Section chips: highlight the section in the middle of the screen
+  if (!links || !('IntersectionObserver' in window)) return;
+  const map = new Map();
+  links.querySelectorAll('a[href^="#"]').forEach((a) => {
+    const sec = document.querySelector(a.getAttribute('href'));
+    if (sec) map.set(sec, a);
+  });
+  let current = null;
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const a = map.get(e.target);
+      if (a === current) return;
+      if (current) current.removeAttribute('aria-current');
+      current = a;
+      a.setAttribute('aria-current', 'true');
+      // keep the active chip visible in the sideways-scrolling row
+      if (links.scrollWidth > links.clientWidth) links.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  map.forEach((_, sec) => spy.observe(sec));
+})();
