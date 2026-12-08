@@ -451,17 +451,23 @@
   const links = document.querySelector('.home .nav-links');
   if (!bar || !hero) return;
 
-  // Booking bar: slides up once you're past the hero, hides again at the finish line and footer
-  let endInView = false;
-  const update = () => bar.classList.toggle('show', !endInView && scrollY > hero.offsetHeight * 0.8);
+  // One Book button at a time. The header button (desktop) and the bottom bar (phones) only show
+  // when none of the page's own Book buttons are on screen: hero, passes, booking widget, finish, footer.
+  const nav = document.getElementById('nav');
+  const own = ['.hero-cta', '#passes .passes', '#booking .tickets', '#book', '.foot']
+    .map((q) => document.querySelector(q)).filter(Boolean);
+  const seen = new Set();
+  const update = () => {
+    const away = seen.size > 0;
+    nav.classList.toggle('cta-away', away);
+    bar.classList.toggle('show', !away && scrollY > hero.offsetHeight * 0.6);
+  };
   if ('IntersectionObserver' in window) {
-    const seen = new Set();
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
-      endInView = seen.size > 0;
       update();
     });
-    document.querySelectorAll('#book, .foot').forEach((el) => io.observe(el));
+    own.forEach((el) => io.observe(el));
   }
   addEventListener('scroll', update, { passive: true });
   update();

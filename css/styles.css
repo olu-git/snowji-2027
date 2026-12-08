@@ -93,6 +93,9 @@ h3 { letter-spacing: .03em; }
 .nav.scrolled { color: var(--ink); background: rgba(246, 247, 249, .88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
 .nav.on-photo:not(.scrolled) .btn-light { background: #fff; color: var(--ink); }
 .nav.scrolled .btn-light { background: var(--ink); color: #fff; --shadow: var(--ice); }
+/* One Book button on screen at a time: the header button steps aside while another is in view */
+.nav > .btn { transition: opacity .2s ease, visibility .2s, transform .15s ease, box-shadow .15s ease, background-color .2s ease; }
+.nav.cta-away > .btn { opacity: 0; visibility: hidden; pointer-events: none; }
 .brand { display: flex; align-items: center; gap: .8rem; text-decoration: none; }
 .soji-mark {
   display: block; width: 60px; height: 22px; background: currentColor;
@@ -137,10 +140,15 @@ h3 { letter-spacing: .03em; }
 
 /* ── Hero ─────────────────────────────────────────── */
 .hero { position: relative; height: 100svh; min-height: 580px; }
-.hero-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: var(--sky); }
-.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 52% 43%; }
+/* A strip of page colour over the seam where the photo ends: hides the 1px line browsers can leave when they scale the page */
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 6px; z-index: -1; background: var(--snow); }
+/* Backing matches the photo (sky on top, snow below), and the images bleed 1px past the edges,
+   so no hairline shows when a phone scales the page by a fraction of a pixel */
+.hero-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(var(--sky) 45%, var(--snow) 45%); }
+.hero-photo img { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); max-width: none; object-fit: cover; object-position: 52% 43%; }
 .hero-photo.handed-off .hero-full { visibility: hidden; }
-.hero-photo::after { content: ""; position: absolute; inset: auto 0 0 0; height: 42%; background: linear-gradient(rgba(246, 247, 249, 0), rgba(246, 247, 249, .18) 30%, rgba(246, 247, 249, .62) 62%, rgba(246, 247, 249, .92) 84%, var(--snow)); }
+/* Eased fade (smoothstep stops): no sudden change in slope, so no visible band where the photo meets the page */
+.hero-photo::after { content: ""; position: absolute; inset: auto -1px -1px -1px; height: 48%; background: linear-gradient(rgba(246, 247, 249, 0) 0%, rgba(246, 247, 249, 0.03) 10%, rgba(246, 247, 249, 0.1) 20%, rgba(246, 247, 249, 0.2) 30%, rgba(246, 247, 249, 0.33) 40%, rgba(246, 247, 249, 0.48) 50%, rgba(246, 247, 249, 0.63) 60%, rgba(246, 247, 249, 0.77) 70%, rgba(246, 247, 249, 0.88) 80%, rgba(246, 247, 249, 0.96) 90%, var(--snow) 100%); }
 .hero-copy { position: relative; padding: calc(var(--nav-h) + clamp(28px, 9vh, 96px)) var(--gutter) 0; color: #fff; }
 .hero h1 { font-size: clamp(4.6rem, 13vw, 11rem); line-height: .86; letter-spacing: .015em; text-shadow: 0 2px 24px rgba(0, 0, 0, .12); }
 .hero h1 span { color: var(--ice); }
@@ -358,6 +366,8 @@ h3 { letter-spacing: .03em; }
     transform: translateY(calc(100% + 24px)); transition: transform .3s cubic-bezier(.2, .8, .2, 1);
   }
   .mbar.show { transform: none; }
+  /* phones use the bottom bar instead of a header button */
+  .home .nav > .btn { display: none; }
   .mbar-price { font: 400 1.25rem/1 var(--display); letter-spacing: .03em; text-transform: uppercase; }
   .mbar-price span { display: block; margin-bottom: 3px; font: 700 .66rem/1 var(--body); letter-spacing: .12em; color: var(--ink-3); }
   .mbar .btn { min-height: 44px; box-shadow: 3px 3px 0 var(--ice); }
