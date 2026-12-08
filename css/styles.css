@@ -268,7 +268,7 @@ h3 { letter-spacing: .03em; }
 .do-item h4 { margin: 0; font: 400 1.25rem/1.1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
 .do-name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-2); }
 .do-item p { margin: .25rem 0 0; font-size: .9rem; color: var(--ink-2); line-height: 1.45; }
-.do-credit { font-size: .75rem; }
+.foot-credit { opacity: .6; font-size: .72rem; }
 .stay { position: relative; margin-top: var(--s-6); border-radius: var(--r-lg); overflow: hidden; height: clamp(420px, 52vw, 580px); color: #fff; }
 .stay::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 18, 30, .78), rgba(8, 18, 30, .1) 70%); }
 .stay-copy { position: absolute; z-index: 1; left: clamp(20px, 4vw, 48px); right: clamp(20px, 4vw, 48px); bottom: clamp(20px, 4vw, 48px); max-width: 34em; }
