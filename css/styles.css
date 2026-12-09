@@ -162,6 +162,7 @@ h3 { letter-spacing: .03em; }
 .lede { margin-top: var(--s-4); font-size: 1rem; color: var(--ink-2); max-width: 34em; }
 .note { margin-top: var(--s-5); font-size: .92rem; color: var(--ink-3); }
 .note a { color: var(--ink); text-underline-offset: 3px; }
+.note + .note { margin-top: var(--s-2); }
 
 .facts { margin-top: var(--s-6); border-top: 1px solid var(--line); max-width: 820px; }
 .facts > div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-5); padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
@@ -303,7 +304,7 @@ h3 { letter-spacing: .03em; }
 .fq-item summary span { flex: 1; }
 .fq-item summary::after { content: "+"; flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--snow); box-shadow: inset 0 0 0 1px var(--line); font: 500 1.2rem/1 var(--body); transition: transform .25s ease; }
 .fq-item[open] summary::after { transform: rotate(45deg); }
-.fq-answer { padding: 0 24px 20px calc(24px + 1.6ch + 14px); color: var(--ink-2); max-width: 46em; }
+.fq-answer { padding: 0 24px 20px calc(24px + 1.6ch + 14px); color: var(--ink-2); max-width: 46em; font: 400 1rem/1.65 "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
 .fq-answer p + p { margin-top: .6rem; }
 .fq-answer strong { color: var(--ink); }
 .fq-answer a { color: var(--ink); text-underline-offset: 3px; }
