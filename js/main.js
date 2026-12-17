@@ -494,3 +494,23 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   map.forEach((_, sec) => spy.observe(sec));
 })();
+
+/* ── Presale counter: spots left and end date come from data/presale.json, so the number
+   can change without touching the page. Hides itself once presale ends or sells out. ── */
+(() => {
+  const spots = document.querySelectorAll('[data-presale]');
+  const short = document.querySelectorAll('[data-presale-short]');
+  if (!spots.length && !short.length) return;
+  const end = (d) => {
+    spots.forEach((el) => { el.hidden = true; });
+    short.forEach((el) => { el.textContent = 'From'; });
+  };
+  fetch('data/presale.json?t=' + Date.now(), { cache: 'no-store' })
+    .then((r) => r.json())
+    .then((d) => {
+      const left = Math.max(0, Number(d.spotsLeft) || 0);
+      if (!left || Date.now() > Date.parse(d.endsAt)) return end();
+      document.querySelectorAll('[data-presale-left]').forEach((el) => { el.textContent = left; });
+    })
+    .catch(() => {});
+})();
