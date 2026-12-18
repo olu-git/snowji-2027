@@ -479,3 +479,8 @@ h3 { letter-spacing: .03em; }
   .itin-tags { gap: 10px 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .presale-dot { animation: none; } }
+
+/* Where we'll stay: the units, under the photo */
+.stay-note { margin-top: var(--s-4); max-width: 46em; color: var(--ink-2); line-height: 1.55; }
+.stay-note a { color: var(--ink); font-weight: 700; text-underline-offset: 3px; white-space: nowrap; }
+.stay-note a::after { content: " \2192"; }
