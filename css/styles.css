@@ -371,8 +371,6 @@ h3 { letter-spacing: .03em; }
   .mbar-price { font: 400 1.25rem/1 var(--display); letter-spacing: .03em; text-transform: uppercase; }
   .mbar-price span { display: block; margin-bottom: 3px; font: 700 .66rem/1 var(--body); letter-spacing: .12em; color: var(--ink-3); }
   .mbar .btn { min-height: 44px; box-shadow: 3px 3px 0 var(--ice); }
-  /* Dates can drift onto the snow on tall phones: give them the same dark pill as the deposit */
-  .hero-meta { display: inline-block; padding: .55em .9em; border-radius: var(--r-sm); background: rgba(13, 27, 42, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   .passes, .steps { grid-template-columns: 1fr; }
   .steps li { display: flex; align-items: center; gap: 1rem; }
   .steps li::before { margin: 0; flex: none; }
@@ -382,7 +380,7 @@ h3 { letter-spacing: .03em; }
   .do-split { grid-template-columns: 1fr; }
   .fq-glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fq-glance div:first-child { grid-column: 1 / -1; }
-  .fq-tools { flex-direction: column; align-items: stretch; }
+  .fq-tools { flex-flow: column nowrap; align-items: stretch; }
   .fq-search { flex: none; }
   .fq-answer { padding-left: 24px; }
   .flow { grid-template-columns: 1fr; gap: 26px; }
@@ -395,6 +393,8 @@ h3 { letter-spacing: .03em; }
 @media (max-width: 640px) {
   :root { --lane: 54px; --gutter: 18px; --pad: 76px; --nav-h: 60px; }
   body { font-size: 1rem; }
+  h2 { font-size: clamp(2rem, 9.8vw, 2.8rem); } /* long words like QUEENSTOWN must fit beside the trail */
+  .finish h2 { font-size: clamp(2.4rem, 12vw, 3rem); }
   .brand-event { font-size: 1rem; }
   .hero h1 { font-size: 22vw; }
   .hero h1 span { display: block; }
@@ -435,7 +435,11 @@ h3 { letter-spacing: .03em; }
 .presale b { font: 400 1.05rem/1 var(--display); color: var(--flare); }
 .presale-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--flare); box-shadow: 0 0 0 0 rgba(240, 83, 47, .6); animation: presale-pulse 1.8s ease-out infinite; }
 @keyframes presale-pulse { 70% { box-shadow: 0 0 0 9px rgba(240, 83, 47, 0); } 100% { box-shadow: 0 0 0 0 rgba(240, 83, 47, 0); } }
-.presale[hidden] { display: none; }
+[hidden] { display: none !important; }
+/* Dates can sit on sky or snow depending on the screen: give them the same dark backing as the deposit */
+.hero-meta { display: inline-block; padding: .55em .9em; border-radius: var(--r-sm); background: rgba(13, 27, 42, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.mbar-price em { font-style: normal; }
+.sold-out .btn { margin-top: var(--s-4); }
 .mbar-price span b { color: var(--flare); font-weight: 700; }
 
 /* ── Itinerary: sticker tags over a SNOWJI photo (matches the Instagram story) ── */

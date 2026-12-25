@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/cc-smash.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=20261219">
+  <link rel="stylesheet" href="css/styles.css?v=20261226">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="home">
@@ -69,9 +69,9 @@
         <p class="hero-meta">Queenstown, NZ<br>4–10 July 2027</p>
         <div class="hero-cta">
           <a class="btn btn-light" href="https://www.wetravel.com/trips/snowji-2027-soji-3534687816" target="_blank" rel="noopener">Book your spot</a>
-          <span class="hero-price">A$99 deposit</span>
+          <span class="hero-price" data-presale-deposit>A$99 deposit</span>
           <span class="cta-break" aria-hidden="true"></span>
-          <p class="presale" data-presale><span class="presale-dot" aria-hidden="true"></span><span><b data-presale-left>5</b> presale spots left · ends 24 Dec</span></p>
+          <p class="presale" data-presale><span class="presale-dot" aria-hidden="true"></span><span data-presale-text><b>3</b> presale Snow Passes left</span></p>
         </div>
       </div>
     </section>
@@ -139,7 +139,7 @@
             <figure class="do-feature"><img src="assets/img/do-gondola.webp" width="1200" height="901" loading="lazy" decoding="async" alt="Skyline gondola cabins above Queenstown and Lake Wakatipu"><span class="tag">Pick 2</span><figcaption><h4>Gondola + Luge</h4><p>Ride up Bob's Peak for the view, then take the luge down.</p></figcaption></figure>
             <div class="do-item"><figure><img src="assets/img/do-kawarau.webp?v=2" width="600" height="450" loading="lazy" decoding="async" alt="Ziplining over the Kawarau River gorge"></figure><div><div class="do-name"><h4>Kawarau</h4><span class="tag">Pick 2</span></div><p>Zipline, bungy or swing over the gorge.</p></div></div>
             <div class="do-item"><figure><img src="assets/img/do-kjet.webp?v=2" width="600" height="450" loading="lazy" decoding="async" alt="KJet boats on Lake Wakatipu"></figure><div><div class="do-name"><h4>KJet</h4><span class="tag">Pick 2</span></div><p>Jet boat ride on the river.</p></div></div>
-            <div class="do-item"><figure><img src="assets/img/g-duo.webp" width="900" height="1350" loading="lazy" decoding="async" alt="Two friends in ski suits on the slope"></figure><div><h4>Ski days</h4><p>Up to 4 days on the snow with the Snow Pass.</p></div></div>
+            <div class="do-item"><figure><img src="assets/img/g-duo.webp" width="900" height="1350" loading="lazy" decoding="async" alt="Two friends in ski suits on the slope"></figure><div><h4>Ski days</h4><p>Up to 3 days on the snow with the Snow Pass.</p></div></div>
           </div>
           <div class="do-col do-night">
             <h3>After dark</h3>
@@ -211,7 +211,7 @@
               <li>Buffet dinner at Stratosfare</li>
               <li>2 activities + transport</li>
               <li>Games nights</li>
-              <li>Up to 4 ski days</li>
+              <li>Up to 3 ski days</li>
               <li>1 optional night ski session</li>
               <li>Lift pass, rental gear + mountain transport</li>
             </ul>
@@ -241,13 +241,18 @@
       <span class="lane"><span class="gate" aria-hidden="true"></span></span>
       <div class="run-body">
         <p class="gate-label"><b>7</b> Booking</p>
-        <h2 id="booking-title">Lock in with A$99.</h2>
-        <ol class="steps">
+        <div class="sold-out" data-sold-out hidden>
+          <h2>Presale is sold out.</h2>
+          <p class="lede">General release is next. Join the mailing list to hear when it opens.</p>
+          <a class="btn btn-ink" href="https://www.soji.au/mail" target="_blank" rel="noopener">Join the mailing list</a>
+        </div>
+        <h2 id="booking-title" data-on-sale>Lock in with A$99.</h2>
+        <ol class="steps" data-on-sale>
           <li>Pick your pass</li>
           <li>Pay the A$99 deposit</li>
           <li>Pay the rest in instalments from January 2027</li>
         </ol>
-        <div class="tickets">
+        <div class="tickets" data-on-sale>
           <script src="https://cdn.wetravel.com/widgets/embed_packages.js" id="wetravel_package_listing" data-env="https://www.wetravel.com" data-version="v0.3" data-uid="1511722" data-uuid="3534687816" data-color="0d1b2a" data-text="Book now" data-showreviews="true" async></script>
         </div>
         <p class="note">18+ · Booking fees apply · Payments are non-refundable. <a href="faq.html">Read the FAQ</a></p>
@@ -325,13 +330,14 @@
   </footer>
 
   <div class="mbar" id="mbar">
-    <p class="mbar-price"><span data-presale-short><b data-presale-left>5</b> presale spots left</span> A$99 deposit</p>
+    <p class="mbar-price"><span data-presale-text><b>3</b> presale Snow Passes left</span> <em data-presale-deposit>A$99 deposit</em></p>
     <a class="btn btn-ink btn-sm" href="https://www.wetravel.com/trips/snowji-2027-soji-3534687816" target="_blank" rel="noopener">Book now</a>
   </div>
 
   <canvas class="powder" aria-hidden="true"></canvas>
-  <script src="js/main.js?v=20261219" defer></script>
+  <script src="js/main.js?v=20261226" defer></script>
   <script src="js/book.js" defer></script>
+  <script src="js/presale.js?v=20261226" defer></script>
   <script src="https://cdn.wetravel.com/widgets/embed_checkout.js" defer></script>
 </body>
 </html>
